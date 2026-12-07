@@ -3,274 +3,493 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1TYM GROWTH | Business Intelligence</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1TYM GROWTH | Marketing Intelligence</title>
 
 <style>
-* {
-    box-sizing: border-box;
+:root {
+    --navy: #162238;
+    --navy-light: #243651;
+    --blue: #536c9a;
+    --blue-light: #bacbe8;
+    --bg: #f3f5f9;
+    --white: #ffffff;
+    --text: #202c40;
+    --muted: #748096;
+    --line: #e1e6ee;
+    --soft: #edf1f7;
+    --red: #b76c70;
 }
+
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: Pretendard, Arial, sans-serif;
-    background: #f4f6f8;
-    color: #17232d;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, "Malgun Gothic", Arial, sans-serif;
+    font-size: 14px;
 }
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
 
 aside {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 240px;
-    background: #14242d;
+    width: 245px;
+    background: var(--navy);
     color: white;
-    padding: 30px 18px;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.subtitle {
-    font-size: 11px;
-    color: #91a5ae;
-    letter-spacing: 2px;
-    margin-top: 8px;
-}
-
-nav {
-    margin-top: 40px;
-}
-
-nav button {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    color: #aebdc5;
-    border: none;
-    padding: 16px 12px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-nav button:hover,
-nav button.active {
-    background: #29434b;
-    color: #76e1bc;
-}
-
-main {
-    margin-left: 240px;
-    padding: 32px;
-}
-
-header {
+    padding: 30px 17px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-h1 {
-    font-size: 30px;
-    margin: 12px 0 24px;
-}
-
-h2 {
-    font-size: 18px;
-}
-
-p {
-    line-height: 1.8;
-}
-
-small {
-    color: #82939c;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 16px;
-    margin: 24px 0;
-}
-
-.card, .panel {
-    background: white;
-    border: 1px solid #e1e6e9;
-    border-radius: 14px;
-    padding: 22px;
-}
-
-.card span {
-    font-size: 13px;
-    color: #687a84;
-}
-
-.card b {
-    display: block;
-    font-size: 27px;
-    margin-top: 15px;
-}
-
-.panel {
-    margin-bottom: 20px;
+    flex-direction: column;
     overflow: auto;
 }
 
-.columns {
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1.4px;
+    padding: 0 9px;
+}
+
+.brand em {
+    font-style: normal;
+    color: var(--blue-light);
+}
+
+.brand-sub {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9cafc9;
+    margin: 9px 9px 30px;
+}
+
+.nav-label {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: #8ea0bb;
+    margin: 22px 10px 10px;
+}
+
+nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: #b8c6dc;
+    border: 0;
+    width: 100%;
+    padding: 13px 12px;
+    border-radius: 8px;
+    text-align: left;
+    margin: 3px 0;
+    font-size: 13px;
+    transition: .18s;
+}
+
+nav button:hover {
+    background: var(--navy-light);
+    color: white;
+}
+
+nav button.active {
+    background: #304465;
+    color: white;
+    font-weight: 700;
+    box-shadow: inset 3px 0 var(--blue-light);
+}
+
+.ico {
+    width: 19px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidefoot {
+    margin-top: auto;
+    padding: 28px 10px 0;
+    font-size: 11px;
+    color: #9cafc9;
+    line-height: 2;
+}
+
+main {
+    margin-left: 245px;
+    padding: 32px 36px 50px;
+    max-width: 1850px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 9px;
+}
+
+h1 {
+    font-size: 29px;
+    letter-spacing: -1.4px;
+    margin: 0 0 8px;
+}
+
+h2 {
+    font-size: 17px;
+    letter-spacing: -.5px;
+    margin: 0 0 17px;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 0 0 9px;
+}
+
+p {
+    margin: 8px 0;
+    line-height: 1.8;
+}
+
+.muted, small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.btn {
+    background: white;
+    border: 1px solid #d8dfeb;
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn:hover { background: var(--soft); }
+
+.btn.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+.btn.primary:hover { background: #435a85; }
+
+.btn.danger { color: var(--red); }
+
+.mode {
+    padding: 12px 16px;
+    border-radius: 9px;
+    border: 1px solid #dbe3f0;
+    background: #eaf0fa;
+    color: #53688a;
+    margin: 23px 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.mode.local { background: white; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+    gap: 15px;
+    margin: 17px 0;
+}
+
+.metric, .panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(22,34,56,.035);
+}
+
+.metric {
+    padding: 20px;
+    min-width: 0;
+}
+
+.metric .label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.metric .value {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 13px 0 8px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.metric .detail {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.good { color: var(--blue) !important; }
+.bad { color: var(--red) !important; }
+
+.panel {
+    padding: 24px;
+    margin: 17px 0;
+    min-width: 0;
+}
+
+.cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.cols > .panel { margin: 0; }
+
+.hero {
+    background: linear-gradient(120deg,#162238,#304664);
+    color: white;
+    padding: 28px;
+    border: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 20px;
 }
 
-.notice {
-    background: #e5f3ed;
-    color: #28644f;
-    border-radius: 9px;
-    padding: 15px;
-    margin-bottom: 15px;
-    font-size: 13px;
+.hero h2 {
+    font-size: 23px;
+    margin: 9px 0;
 }
 
-button.action {
-    background: #127d65;
-    color: white;
-    border: none;
-    padding: 11px 17px;
-    border-radius: 7px;
-    cursor: pointer;
-}
+.hero .eyebrow { color: #bacbe8; }
+.hero .muted { color: #bac7dc; }
 
-button.secondary {
-    background: #e5ecee;
-    color: #263a44;
-    border: none;
-    padding: 10px 13px;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-input, select {
-    width: 100%;
-    border: 1px solid #cbd5da;
-    border-radius: 7px;
-    padding: 10px;
-    background: white;
-}
-
-label {
-    font-size: 12px;
-    color: #52636b;
-}
-
-form {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 12px;
-    align-items: end;
-    margin-bottom: 25px;
-}
+.tablewrap { overflow: auto; }
 
 table {
     width: 100%;
     border-collapse: collapse;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 th, td {
-    padding: 14px 10px;
-    border-bottom: 1px solid #edf0f2;
+    padding: 14px 11px;
+    border-bottom: 1px solid #edf0f5;
     text-align: left;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 th {
-    color: #687a84;
-    background: #f8fafb;
+    background: #f5f7fb;
+    color: var(--muted);
+    font-weight: 700;
 }
 
-.barrow {
+td:first-child { font-weight: 650; }
+tbody tr:hover { background: #fafbfe; }
+
+input, select {
+    background: white;
+    border: 1px solid #d8dfeb;
+    color: var(--text);
+    padding: 10px;
+    border-radius: 8px;
+    max-width: 100%;
+    min-width: 0;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #a0b2d4;
+    outline-offset: 1px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+form, .formgrid {
     display: grid;
-    grid-template-columns: 100px 1fr 90px;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 13px;
+    align-items: end;
+    margin: 15px 0 24px;
+}
+
+.toolbar label {
+    flex-direction: row;
     align-items: center;
+}
+
+.barrow, .funnelrow {
+    display: grid;
+    grid-template-columns: minmax(80px,125px) 1fr 90px;
     gap: 12px;
-    margin: 22px 0;
-    font-size: 13px;
+    align-items: center;
+    margin: 19px 0;
+    font-size: 12px;
 }
 
 .track {
-    background: #e8eeef;
-    height: 13px;
+    height: 12px;
+    background: var(--soft);
     border-radius: 6px;
+    overflow: hidden;
 }
 
 .fill {
-    background: #159b80;
     height: 100%;
+    background: var(--blue);
     border-radius: 6px;
 }
 
+.barrow strong, .funnelrow small {
+    text-align: right;
+}
+
+.funnelrow .track { height: 28px; }
+
 .insight {
-    background: #f0f7f4;
-    padding: 16px;
-    border-left: 4px solid #159b80;
-    border-radius: 5px;
-    margin-bottom: 15px;
+    border-left: 3px solid var(--blue);
+    background: #f4f6fa;
+    border-radius: 0 9px 9px 0;
+    padding: 17px 19px;
+    margin: 14px 0;
 }
 
-.footer {
-    margin-top: 35px;
+.insight p { font-size: 13px; }
+
+.insight .muted { font-size: 11px; }
+
+.chart {
+    width: 100%;
+    height: auto;
+    min-height: 180px;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: var(--muted);
     font-size: 11px;
-    color: #82939c;
 }
 
-@media (max-width: 760px) {
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.scenario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.scenario span { min-width: 110px; }
+
+.scenario input {
+    flex: 1;
+    accent-color: var(--blue);
+}
+
+.scenario b {
+    min-width: 45px;
+    text-align: right;
+}
+
+.callout {
+    padding: 15px;
+    background: #f3f5f9;
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.empty {
+    padding: 20px;
+    color: var(--muted);
+}
+
+footer {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 30px;
+    line-height: 1.7;
+}
+
+@media(max-width: 1050px) {
+    aside { width: 205px; }
+    main { margin-left: 205px; padding: 23px; }
+    .cols { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 680px) {
     aside {
         position: static;
         width: 100%;
-        padding: 20px;
+        padding: 18px;
     }
 
-    nav {
-        display: flex;
-        overflow: auto;
-        margin-top: 20px;
+    nav { display: flex; overflow: auto; }
+    nav button { width: auto; white-space: nowrap; }
+    .nav-label,.sidefoot { display: none; }
+    .brand-sub { margin-bottom: 13px; }
+
+    main { margin: 0; padding: 16px; }
+    .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .metric { padding: 15px; }
+    .metric .value { font-size: 21px; }
+    .hero { display: block; }
+    .hero button { margin-top: 15px; }
+    .panel { padding: 17px; }
+
+    .barrow,.funnelrow {
+        grid-template-columns: 75px 1fr 80px;
+        gap: 8px;
     }
 
-    nav button {
-        width: auto;
-        white-space: nowrap;
-    }
-
-    main {
-        margin-left: 0;
-        padding: 15px;
-    }
-
-    .columns {
-        grid-template-columns: 1fr;
-    }
+    .scenario span { min-width: 80px; }
 }
 
 @media print {
-    aside, button, input, form {
+    aside,.toolbar,.btn,form,.mode {
         display: none !important;
     }
 
-    main {
-        margin: 0;
+    main { margin: 0; padding: 0; }
+    .panel,.metric {
+        break-inside: avoid;
+        box-shadow: none;
     }
-
-    body {
-        background: white;
-    }
+    body { background: white; }
 }
 </style>
 </head>
@@ -278,790 +497,1609 @@ th {
 <body>
 
 <aside>
-    <div class="logo">1TYM GROWTH</div>
-    <div class="subtitle">BUSINESS INTELLIGENCE</div>
+    <div class="brand">1TYM <em>GROWTH</em></div>
+    <div class="brand-sub">MARKETING INTELLIGENCE</div>
 
-    <nav id="navigation"></nav>
+    <nav id="nav"></nav>
 
-    <div class="footer">
-        ONETIME GYM<br><br>
-        Marketing & Business Analytics<br>
-        Dashboard v1.0
+    <div class="sidefoot">
+        ONETIME GYM<br>
+        SINGLE LOCATION WORKSPACE<br><br>
+        Data → Insight → Action<br>
+        Portfolio Project / V2.1
     </div>
 </aside>
 
 <main>
-    <header>
+    <header class="top">
         <div>
-            <small>1TYM GROWTH / WORKSPACE</small>
-            <h1 id="pageTitle">종합 대시보드</h1>
+            <div class="eyebrow">PERFORMANCE WORKSPACE</div>
+            <h1 id="title"></h1>
+            <div id="subtitle" class="muted"></div>
         </div>
 
-        <div>
-            <button class="secondary" onclick="backupData()">
-                데이터 백업
-            </button>
-
-            <button class="secondary" onclick="resetData()">
-                초기화
-            </button>
+        <div class="toolbar">
+            <label>
+                조회 월
+                <input id="period" type="month">
+            </label>
+            <button class="btn" id="modeBtn"></button>
+            <button class="btn" onclick="backup()">데이터 백업</button>
         </div>
     </header>
 
-    <div id="notice" class="notice"></div>
-
-    <label>조회 기간</label>
-    <input type="month" id="period"
-        style="width:180px; margin:10px 0;"
-        onchange="render()">
-
+    <div id="notice" class="mode"></div>
     <div id="content"></div>
+
+    <footer>
+        1TYM GROWTH · Marketing Intelligence<br>
+        Portfolio prototype · 실제 API 미연동 · 개인정보 입력 금지
+    </footer>
 </main>
 
 <script>
+"use strict";
 
-const menus = [
-    "종합 대시보드",
-    "사업장 진단",
-    "인스타그램 분석",
-    "메타 광고 분석",
-    "AI 컨설팅 리포트",
-    "매출 및 회원 관리",
-    "광고 성과 대시보드"
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("ko-KR", {
+    maximumFractionDigits: 0
+});
+
+const won = n => n == null ? "—" : fmt(n) + "원";
+const pct = n => n == null ? "—" : Number(n).toFixed(1) + "%";
+const div = (a,b,m=1) => b > 0 ? a/b*m : null;
+
+const sum = (rows,key) =>
+    rows.reduce((s,r) => s + Number(r[key] || 0),0);
+
+const esc = value => String(value ?? "").replace(
+    /[&<>"']/g,
+    c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]
+);
+
+const now = new Date();
+const today = now.toLocaleDateString("sv-SE");
+const month = today.slice(0,7);
+const storageKey = "1tym-growth-v2";
+
+const monthAt = i =>
+    new Date(now.getFullYear(),now.getMonth()+i,1)
+    .toLocaleDateString("sv-SE").slice(0,7);
+
+const dateAt = (i,d) =>
+    monthAt(i) + "-" + String(d).padStart(2,"0");
+
+const pages = [
+    ["⌂","종합 대시보드","Executive overview"],
+    ["◉","메타 광고 분석","Campaign performance"],
+    ["⇥","고객 전환 퍼널","Acquisition funnel"],
+    ["◎","예산 배분 시뮬레이터","Budget optimization"],
+    ["◫","A/B 테스트","Creative experimentation"],
+    ["▣","인스타그램 분석","Organic content analytics"],
+    ["▤","매출 및 회원 관리","Revenue & membership"],
+    ["◇","사업장 진단","Business health"],
+    ["✦","컨설팅 리포트","Marketing action plan"],
+    ["⚙","데이터 관리","Data workspace"]
 ];
 
-const today = new Date().toLocaleDateString("sv-SE");
-const month = today.slice(0, 7);
-
-document.getElementById("period").value = month;
-
-let currentPage = 0;
-
-const sampleData = {
-    demo: true,
-    cost: 500000,
-
-    sales: [
-        {
-            date: month + "-01",
-            amount: 350000,
-            kind: "회원권"
-        },
-        {
-            date: month + "-02",
-            amount: 600000,
-            kind: "PT"
-        }
-    ],
-
-    members: [
-        {
-            id: "M001",
-            start: month + "-01",
-            end: month + "-28",
-            kind: "신규",
-            source: "Meta"
-        },
-        {
-            id: "M002",
-            start: month + "-02",
-            end: month + "-28",
-            kind: "재등록",
-            source: "기존 회원"
-        }
-    ],
-
-    instagram: [
-        {
-            date: month + "-01",
-            name: "운동 루틴 릴스",
-            reach: 5400,
-            likes: 240,
-            comments: 13,
-            saves: 55,
-            shares: 22,
-            followers: 1200
-        },
-        {
-            date: month + "-02",
-            name: "시설 소개 콘텐츠",
-            reach: 2300,
-            likes: 84,
-            comments: 5,
-            saves: 11,
-            shares: 8,
-            followers: 1225
-        }
-    ],
-
-    ads: [
-        {
-            date: month + "-01",
-            name: "신규 회원 모집",
-            spend: 150000,
-            impressions: 22000,
-            clicks: 440,
-            leads: 24,
-            registrations: 2,
-            revenue: 350000
-        },
-        {
-            date: month + "-02",
-            name: "PT 상담 프로모션",
-            spend: 90000,
-            impressions: 10000,
-            clicks: 120,
-            leads: 8,
-            registrations: 1,
-            revenue: 600000
-        }
-    ]
-};
-
-let data;
-
-try {
-    data = JSON.parse(
-        localStorage.getItem("1tym-growth-v1")
-    ) || structuredClone(sampleData);
-} catch {
-    data = structuredClone(sampleData);
-}
-
-function saveData() {
-    localStorage.setItem(
-        "1tym-growth-v1",
-        JSON.stringify(data)
-    );
-    render();
-}
-
-function money(value) {
-    return Math.round(value).toLocaleString("ko-KR") + "원";
-}
-
-function ratio(a, b, multiplier = 1) {
-    return b > 0 ? a / b * multiplier : null;
-}
-
-function percent(value) {
-    return value === null ? "—" : value.toFixed(2) + "%";
-}
-
-function costFormat(value) {
-    return value === null ? "—" : money(value);
-}
-
-function sum(rows, key) {
-    return rows.reduce(
-        (total, row) => total + Number(row[key] || 0), 0
-    );
-}
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(
-        /[&<>"']/g,
-        char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]
-    );
-}
-
-function monthlyRows(key) {
-    const period = document.getElementById("period").value;
-
-    return data[key].filter(
-        row => (row.date || row.start).startsWith(period)
-    );
-}
-
-function getStats() {
-    const ads = monthlyRows("ads");
-    const sales = monthlyRows("sales");
-    const members = monthlyRows("members");
-    const instagram = monthlyRows("instagram");
-
-    const spend = sum(ads, "spend");
-    const impressions = sum(ads, "impressions");
-    const clicks = sum(ads, "clicks");
-    const leads = sum(ads, "leads");
-    const registrations = sum(ads, "registrations");
-    const revenue = sum(ads, "revenue");
-
-    const nextWeek = new Date(
-        Date.now() + 7 * 86400000
-    ).toLocaleDateString("sv-SE");
-
+function empty() {
     return {
-        ads, sales, members, instagram,
-        spend, impressions, clicks, leads,
-        registrations, revenue,
-
-        totalSales: sum(sales, "amount"),
-
-        active: data.members.filter(
-            m => m.start <= today && m.end >= today
-        ).length,
-
-        expire: data.members.filter(
-            m => m.start <= today &&
-                 m.end >= today &&
-                 m.end <= nextWeek
-        ).length,
-
-        newMembers: members.filter(
-            m => m.kind === "신규"
-        ).length,
-
-        renewals: members.filter(
-            m => m.kind === "재등록"
-        ).length,
-
-        ctr: ratio(clicks, impressions, 100),
-        cpc: ratio(spend, clicks),
-        cpm: ratio(spend, impressions, 1000),
-        cpa: ratio(spend, registrations),
-        roas: ratio(revenue, spend, 100),
-        cvr: ratio(registrations, leads, 100)
+        demo:false,
+        ads:[],
+        instagram:[],
+        sales:[],
+        members:[],
+        cost:0,
+        margin:65,
+        goals:{
+            cpa:90000,
+            roas:350,
+            close:20,
+            revenue:6000000
+        }
     };
 }
 
-function cards(items) {
+function demo() {
+    const d = empty();
+
+    d.demo = true;
+    d.cost = 3200000;
+    d.goals = {
+        cpa:30000,
+        roas:650,
+        close:25,
+        revenue:8500000
+    };
+
+    for(let m=-5;m<=0;m++) {
+        const f = 1+(m+5)*.08;
+
+        const base = [
+            ["신규 회원 모집","신규 타깃",420000,48000,960,64,12,2640000],
+            ["PT 체험 신청","신규 타깃",310000,33000,495,33,6,1800000],
+            ["재방문 리타겟팅","리타겟팅",190000,18000,540,42,10,2200000]
+        ];
+
+        base.forEach((r,i) => {
+            const [name,segment,spend,impressions,
+                clicks,leads,registrations,revenue] = r;
+
+            const n = Math.round(registrations*f);
+
+            d.ads.push({
+                date:dateAt(m,i+1),
+                name,segment,
+                spend:Math.round(spend*f),
+                impressions:Math.round(impressions*f),
+                clicks:Math.round(clicks*f),
+                leads:Math.round(leads*f),
+                registrations:n,
+                revenue:n*(revenue/registrations)
+            });
+        });
+
+        const ads = d.ads.filter(
+            r => r.date.startsWith(monthAt(m))
+        );
+
+        const rev = sum(ads,"revenue");
+
+        d.sales.push(
+            {date:dateAt(m,1),amount:Math.round(rev*.6),kind:"회원권"},
+            {date:dateAt(m,2),amount:Math.round(rev*.4),kind:"PT"},
+            {date:dateAt(m,3),amount:Math.round(1450000*f),kind:"회원권"}
+        );
+
+        ads.forEach((a,i) => {
+            for(let j=0;j<a.registrations;j++) {
+                d.members.push({
+                    id:`D${m+5}-${i}-${j}`,
+                    start:dateAt(m,Math.min(j+1,6)),
+                    end:dateAt(m+2,28),
+                    kind:"신규",
+                    source:"Meta"
+                });
+            }
+        });
+
+        for(let j=0;j<8;j++) {
+            d.members.push({
+                id:`R${m+5}-${j}`,
+                start:dateAt(m,1),
+                end:dateAt(m+2,28),
+                kind:"재등록",
+                source:"기존 회원"
+            });
+        }
+
+        [
+            ["운동 루틴 릴스","릴스",5400,240,13,55,22],
+            ["시설 투어","릴스",3700,110,7,30,15],
+            ["운동 체크리스트","캐러셀",2300,84,5,71,8],
+            ["월간 이벤트 안내","이미지",1900,65,4,12,5]
+        ].forEach((r,i) => {
+            const [name,type,reach,likes,comments,saves,shares] = r;
+
+            d.instagram.push({
+                date:dateAt(m,i+1),
+                name,type,
+                reach:Math.round(reach*f),
+                likes:Math.round(likes*f),
+                comments,saves,shares,
+                followers:1100+(m+5)*80+i*5
+            });
+        });
+    }
+
+    return d;
+}
+
+function load() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+
+        if(saved && saved.real && saved.sample) return saved;
+
+        const old = JSON.parse(
+            localStorage.getItem("1tym-growth-v1")
+        );
+
+        const real = empty();
+
+        if(old && !old.demo) {
+            for(const k of ["ads","instagram","sales","members","cost"]) {
+                if(old[k] != null) real[k] = old[k];
+            }
+        }
+
+        return {
+            mode:old && !old.demo ? "real" : "sample",
+            real,
+            sample:demo()
+        };
+    } catch(e) {
+        return {
+            mode:"sample",
+            real:empty(),
+            sample:demo()
+        };
+    }
+}
+
+let store = load();
+let page = 0;
+let simBudget = 1000000;
+let simDecay = 15;
+let simWeights = Object.create(null);
+
+let ab = {
+    metric:"CTR",
+    an:20000,
+    ac:360,
+    bn:20000,
+    bc:440
+};
+
+const state = () => store[store.mode];
+
+function save() {
+    try {
+        localStorage.setItem(storageKey,JSON.stringify(store));
+    } catch(e) {
+        alert("저장 실패: JSON 백업을 이용해주세요.");
+    }
+}
+
+function period() {
+    return $("period").value || month;
+}
+
+function rows(k,p=period()) {
+    return state()[k].filter(
+        r => (r.date || r.start || "").startsWith(p)
+    );
+}
+
+function stats(p=period()) {
+    const ads = rows("ads",p);
+    const sales = rows("sales",p);
+    const members = rows("members",p);
+    const instagram = rows("instagram",p);
+
+    const spend = sum(ads,"spend");
+    const impressions = sum(ads,"impressions");
+    const clicks = sum(ads,"clicks");
+    const leads = sum(ads,"leads");
+    const reg = sum(ads,"registrations");
+    const rev = sum(ads,"revenue");
+    const total = sum(sales,"amount");
+
+    return {
+        ads,sales,members,instagram,
+        spend,impressions,clicks,leads,reg,rev,total,
+        ctr:div(clicks,impressions,100),
+        cpc:div(spend,clicks),
+        cpm:div(spend,impressions,1000),
+        cpl:div(spend,leads),
+        cpa:div(spend,reg),
+        roas:div(rev,spend,100),
+        close:div(reg,leads,100),
+        leadRate:div(leads,clicks,100),
+        newMembers:members.filter(r=>r.kind==="신규").length,
+        renewals:members.filter(r=>r.kind==="재등록").length
+    };
+}
+
+function group(a,k) {
+    const map = new Map();
+
+    a.forEach(r => {
+        const name = r[k] || "미분류";
+        if(!map.has(name)) map.set(name,[]);
+        map.get(name).push(r);
+    });
+
+    return [...map.entries()];
+}
+
+function campaigns(s) {
+    return group(s.ads,"name").map(([name,a]) => {
+        const spend = sum(a,"spend");
+        const reg = sum(a,"registrations");
+        const rev = sum(a,"revenue");
+        const leads = sum(a,"leads");
+        const clicks = sum(a,"clicks");
+        const im = sum(a,"impressions");
+
+        return {
+            name,spend,reg,rev,leads,clicks,im,
+            ctr:div(clicks,im,100),
+            cpc:div(spend,clicks),
+            cpl:div(spend,leads),
+            cpa:div(spend,reg),
+            roas:div(rev,spend,100),
+            close:div(reg,leads,100)
+        };
+    });
+}
+
+function metric(t,v,d="",cls="") {
     return `
-        <div class="cards">
-            ${items.map(([title, value]) => `
-                <div class="card">
-                    <span>${title}</span>
-                    <b>${value}</b>
-                </div>
-            `).join("")}
+        <div class="metric">
+            <div class="label">${t}</div>
+            <div class="value">${v}</div>
+            <div class="detail ${cls}">${d}</div>
         </div>
     `;
 }
 
-function panel(title, content) {
+function grid(a) {
+    return `<div class="grid">${a.join("")}</div>`;
+}
+
+function panel(t,b,n="") {
     return `
         <section class="panel">
-            <h2>${title}</h2>
-            ${content}
+            <h2>${t}</h2>
+            ${n ? `<p class="muted">${n}</p>` : ""}
+            ${b}
         </section>
     `;
 }
 
-function table(headers, rows) {
+function table(headers,data) {
     return `
-        <table>
-            <thead>
-                <tr>
-                    ${headers.map(h => `<th>${h}</th>`).join("")}
-                </tr>
-            </thead>
-            <tbody>
-                ${rows.length ? rows.map(row => `
-                    <tr>
-                        ${row.map(cell => `<td>${cell}</td>`).join("")}
-                    </tr>
-                `).join("") : `
-                    <tr>
-                        <td colspan="${headers.length}">
-                            등록된 데이터가 없습니다.
-                        </td>
-                    </tr>
-                `}
-            </tbody>
-        </table>
-    `;
-}
-
-function bars(items) {
-    const max = Math.max(
-        1, ...items.map(item => item[1])
-    );
-
-    return items.map(([name, value]) => `
-        <div class="barrow">
-            <span>${escapeHTML(name)}</span>
-            <div class="track">
-                <div class="fill"
-                    style="width:${value / max * 100}%">
-                </div>
-            </div>
-            <span>${Number(value).toLocaleString()}</span>
-        </div>
-    `).join("") || "데이터 없음";
-}
-
-const schemas = {
-    sales: [
-        ["date", "결제일", "date"],
-        ["amount", "매출 금액", "number"],
-        ["kind", "상품", ["회원권", "PT", "기타"]]
-    ],
-
-    members: [
-        ["id", "회원 코드", "text"],
-        ["start", "등록일", "date"],
-        ["end", "만료일", "date"],
-        ["kind", "등록 유형", ["신규", "재등록"]],
-        ["source", "유입 경로",
-            ["Instagram", "Meta", "소개",
-             "네이버", "방문", "기존 회원", "기타"]]
-    ],
-
-    instagram: [
-        ["date", "게시일", "date"],
-        ["name", "콘텐츠명", "text"],
-        ["reach", "도달 수", "number"],
-        ["likes", "좋아요", "number"],
-        ["comments", "댓글", "number"],
-        ["saves", "저장", "number"],
-        ["shares", "공유", "number"],
-        ["followers", "팔로워", "number"]
-    ],
-
-    ads: [
-        ["date", "집계일", "date"],
-        ["name", "캠페인명", "text"],
-        ["spend", "광고비", "number"],
-        ["impressions", "노출 수", "number"],
-        ["clicks", "클릭 수", "number"],
-        ["leads", "상담 문의", "number"],
-        ["registrations", "회원 등록", "number"],
-        ["revenue", "광고 귀속 매출", "number"]
-    ]
-};
-
-function entryForm(key) {
-    return `
-        <form onsubmit="addRecord(event, '${key}')">
-            ${schemas[key].map(([name, label, type]) => `
-                <label>
-                    ${label}
-
-                    ${Array.isArray(type) ? `
-                        <select name="${name}">
-                            ${type.map(option => `
-                                <option>${option}</option>
-                            `).join("")}
-                        </select>
-                    ` : `
-                        <input
-                            required
-                            name="${name}"
-                            type="${type}"
-                            ${type === "number" ? 'min="0" step="1"' : ""}
-                            ${type === "date" ? `value="${today}"` : ""}
-                        >
+        <div class="tablewrap">
+            <table>
+                <thead>
+                    <tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                    ${data.length ? data.map(r=>`
+                        <tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>
+                    `).join("") : `
+                        <tr>
+                            <td colspan="${headers.length}" class="empty">
+                                등록된 데이터가 없습니다.
+                            </td>
+                        </tr>
                     `}
-                </label>
-            `).join("")}
-
-            <button class="action">데이터 추가</button>
-        </form>
+                </tbody>
+            </table>
+        </div>
     `;
 }
 
-function addRecord(event, key) {
-    event.preventDefault();
+function bars(items,format=fmt) {
+    const max = Math.max(1,...items.map(x=>x[1]));
 
-    const record = Object.fromEntries(
-        new FormData(event.target)
-    );
-
-    schemas[key].forEach(([name, label, type]) => {
-        if (type === "number") {
-            record[name] = Number(record[name]);
-        }
-    });
-
-    if (key === "members" && record.end < record.start) {
-        alert("회원권 만료일을 확인해주세요.");
-        return;
-    }
-
-    data[key].push(record);
-    saveData();
+    return items.length ? items.map(([name,v])=>`
+        <div class="barrow">
+            <span>${esc(name)}</span>
+            <div class="track">
+                <div class="fill" style="width:${Math.max(0,v/max*100)}%"></div>
+            </div>
+            <strong>${format(v)}</strong>
+        </div>
+    `).join("") : `<p class="empty">데이터 없음</p>`;
 }
 
-function deleteRecord(key, index) {
-    if (confirm("해당 데이터를 삭제하시겠습니까?")) {
-        data[key].splice(index, 1);
-        saveData();
-    }
+function insight(t,p,k="") {
+    return `
+        <div class="insight">
+            <h3>${t}</h3>
+            <p>${p}</p>
+            ${k ? `<div class="muted">검증 KPI · ${k}</div>` : ""}
+        </div>
+    `;
 }
 
-function recordTable(key) {
+function goal(v,target,low=false) {
+    if(v==null) return ["측정 불가",""];
+
+    const pass = low ? v<=target : v>=target;
+
+    return [
+        `목표 ${low?won(target):pct(target)} · ${pass?"달성":"미달"}`,
+        pass?"good":"bad"
+    ];
+}
+
+function comparison(s) {
     return table(
-        [...schemas[key].map(field => field[1]), "관리"],
-        monthlyRows(key).map(record => [
-            ...schemas[key].map(
-                ([name]) => escapeHTML(record[name])
-            ),
-            `<button class="secondary"
-                onclick="deleteRecord('${key}', ${data[key].indexOf(record)})">
-                삭제
-            </button>`
+        ["캠페인","광고비","CTR","CPC","CPL","문의","등록","등록 CPA","ROAS","상담 등록률"],
+        campaigns(s).map(a=>[
+            esc(a.name),
+            won(a.spend),
+            pct(a.ctr),
+            won(a.cpc),
+            won(a.cpl),
+            fmt(a.leads),
+            fmt(a.reg),
+            won(a.cpa),
+            pct(a.roas),
+            pct(a.close)
         ])
     );
 }
 
 function funnel(s) {
-    return bars([
-        ["광고 노출", s.impressions],
-        ["광고 클릭", s.clicks],
-        ["상담 문의", s.leads],
-        ["회원 등록", s.registrations]
-    ]);
-}
+    const a = [
+        ["노출",s.impressions],
+        ["클릭",s.clicks],
+        ["상담 문의",s.leads],
+        ["회원 등록",s.reg]
+    ];
 
-function campaignTable(s) {
-    return table(
-        ["캠페인", "광고비", "CTR", "CPC",
-         "등록 CPA", "ROAS"],
-        s.ads.map(ad => [
-            escapeHTML(ad.name),
-            money(ad.spend),
-            percent(ratio(ad.clicks, ad.impressions, 100)),
-            costFormat(ratio(ad.spend, ad.clicks)),
-            costFormat(ratio(ad.spend, ad.registrations)),
-            percent(ratio(ad.revenue, ad.spend, 100))
-        ])
-    );
-}
+    const colors = ["#536c9a","#7189b0","#95a9cb","#bacbe8"];
 
-function consulting(s) {
-    const messages = [];
-
-    if (s.ads.length === 0) {
-        messages.push([
-            "광고 데이터 수집",
-            "광고비, 노출, 클릭, 문의 및 실제 등록 데이터를 수집해주세요."
-        ]);
-    } else {
-        messages.push([
-            "고객 전환 퍼널 진단",
-            `광고 유입 회원 등록은 ${s.registrations}건이며,
-            문의 대비 등록률은 ${percent(s.cvr)}입니다.
-            상담 과정에서 발생하는 이탈 원인을 분석하세요.`
-        ]);
-
-        const best = s.ads
-            .filter(ad => ad.registrations > 0)
-            .sort((a, b) =>
-                a.spend / a.registrations -
-                b.spend / b.registrations
-            )[0];
-
-        if (best) {
-            messages.push([
-                "광고 예산 최적화",
-                `${escapeHTML(best.name)} 기록의 등록당 비용이
-                ${money(best.spend / best.registrations)}으로
-                가장 낮습니다. 충분한 표본을 확보한 뒤
-                예산 확대 테스트를 진행하세요.`
-            ]);
-        }
-
-        if (s.registrations === 0) {
-            messages.push([
-                "전환 추적 점검",
-                "실제 등록이 집계되지 않았습니다. 문의 이후 상담 과정과 전환 추적 누락 여부를 확인하세요."
-            ]);
-        }
-    }
-
-    messages.push([
-        "회원 유지 전략",
-        `7일 이내 만료 예정 회원권은 ${s.expire}건입니다.
-        만료 전 재등록 안내 및 회원 만족도 조사를 진행하세요.`
-    ]);
-
-    messages.push([
-        "수익성 진단",
-        `입력 매출에서 광고비와 설정 운영비를 차감한 단순 잔액은
-        ${money(s.totalSales - s.spend - data.cost)}입니다.
-        추가 비용과 매출 누락 여부를 점검하세요.`
-    ]);
-
-    return messages.map(([title, description]) => `
-        <div class="insight">
-            <b>${title}</b>
-            <p>${description}</p>
-        </div>
-    `).join("");
-}
-
-function render() {
-    const s = getStats();
-
-    document.getElementById("navigation").innerHTML =
-        menus.map((name, index) => `
-            <button
-                class="${currentPage === index ? "active" : ""}"
-                onclick="changePage(${index})">
-                ${name}
-            </button>
-        `).join("");
-
-    document.getElementById("pageTitle").textContent =
-        menus[currentPage];
-
-    document.getElementById("notice").textContent =
-        data.demo
-        ? "DEMO MODE · 현재 화면에는 가상 데이터가 포함되어 있습니다."
-        : "LOCAL MODE · 데이터는 현재 브라우저에 저장됩니다.";
-
-    let html = "";
-
-    // 1. 종합 대시보드
-
-    if (currentPage === 0) {
-        html = cards([
-            ["월 매출", money(s.totalSales)],
-            ["현재 유효 회원권", s.active + "건"],
-            ["신규 회원", s.newMembers + "명"],
-            ["광고비", money(s.spend)],
-            ["등록 CPA", costFormat(s.cpa)],
-            ["광고 ROAS", percent(s.roas)]
-        ]);
-
-        html += `
-            <div class="columns">
-                ${panel("상품별 매출", bars(
-                    ["회원권", "PT", "기타"].map(kind => [
-                        kind,
-                        sum(s.sales.filter(
-                            row => row.kind === kind
-                        ), "amount")
-                    ])
-                ))}
-
-                ${panel("광고 전환 퍼널", funnel(s))}
+    return a.map(([n,v],i)=>`
+        <div class="funnelrow">
+            <b>${n}</b>
+            <div class="track">
+                <div class="fill"
+                    style="
+                        width:${[100,78,55,32][i]}%;
+                        background:${colors[i]};
+                        opacity:${v?1:0}
+                    ">
+                </div>
             </div>
-        `;
-
-        html += panel("비즈니스 인사이트", consulting(s));
-    }
-
-    // 2. 사업장 진단
-
-    if (currentPage === 1) {
-        html = cards([
-            ["유효 회원권", s.active + "건"],
-            ["만료 예정", s.expire + "건"],
-            ["재등록 건수", s.renewals + "건"],
-            ["단순 잔액",
-                money(s.totalSales - s.spend - data.cost)]
-        ]);
-
-        html += panel("운영비 설정", `
-            <form onsubmit="updateCost(event)">
-                <label>
-                    월 운영비
-                    <input type="number"
-                        name="cost"
-                        min="0"
-                        required
-                        value="${data.cost}">
-                </label>
-
-                <button class="action">저장</button>
-            </form>
-
             <small>
-                현재 운영비 설정값은 모든 조회 월에
-                공통 적용됩니다.
+                ${fmt(v)}
+                ${i ? " · "+pct(div(v,a[i-1][1],100)) : ""}
             </small>
-        `);
+        </div>
+    `).join("")+`
+        <p class="muted">
+            막대는 단계 구조를 표현하며 수량에 비례하지 않습니다.
+            전환율은 직전 단계 대비 비율입니다.
+        </p>
+    `;
+}
 
-        html += panel("사업장 개선 전략", consulting(s));
+function trend() {
+    const d = new Date(period()+"-01T12:00:00");
+
+    const a = Array.from({length:6},(_,i)=>{
+        const p = new Date(d.getFullYear(),d.getMonth()+i-5,1)
+            .toLocaleDateString("sv-SE").slice(0,7);
+
+        return [p,stats(p)];
+    });
+
+    const max = Math.max(
+        1,...a.flatMap(x=>[x[1].total,x[1].spend])
+    );
+
+    const xx = i => 58+i*99;
+    const yy = v => 190-155*v/max;
+
+    return `
+        <svg class="chart" viewBox="0 0 610 230"
+            role="img" aria-label="최근 6개월 매출과 광고비">
+
+            ${[0,.25,.5,.75,1].map(v=>`
+                <line x1="58" y1="${yy(v*max)}"
+                    x2="560" y2="${yy(v*max)}" stroke="#e1e6ee"/>
+                <text x="51" y="${yy(v*max)+4}"
+                    text-anchor="end" font-size="10" fill="#748096">
+                    ${fmt(v*max/10000)}만
+                </text>
+            `).join("")}
+
+            ${[
+                ["total","#536c9a"],
+                ["spend","#a4afc4"]
+            ].map(([k,c])=>`
+                <polyline fill="none"
+                    stroke="${c}" stroke-width="3"
+                    points="${a.map((v,i)=>
+                        `${xx(i)},${yy(v[1][k])}`
+                    ).join(" ")}"/>
+
+                ${a.map((v,i)=>`
+                    <circle cx="${xx(i)}" cy="${yy(v[1][k])}"
+                        r="4" fill="${c}">
+                        <title>${v[0]} ${won(v[1][k])}</title>
+                    </circle>
+                `).join("")}
+            `).join("")}
+
+            ${a.map((v,i)=>`
+                <text x="${xx(i)}" y="212"
+                    font-size="10" text-anchor="middle"
+                    fill="#748096">${v[0]}</text>
+            `).join("")}
+        </svg>
+
+        <div class="legend">
+            <span><i class="dot" style="background:#536c9a"></i>총매출</span>
+            <span><i class="dot" style="background:#a4afc4"></i>광고비</span>
+        </div>
+    `;
+}
+
+function diagnosis(s) {
+    const g = state().goals;
+    const c = campaigns(s);
+    const out = [];
+
+    if(!s.ads.length) {
+        return insight(
+            "측정 기반 구축",
+            "광고비, 노출, 클릭, 문의, 실제 회원 등록 데이터를 같은 기간 기준으로 수집하세요.",
+            "전환 추적 일치율"
+        );
     }
 
-    // 3. 인스타그램 분석
+    out.push(insight(
+        "01 · 고객 전환 분석",
+        `문의 대비 등록률은 ${pct(s.close)}이며 목표는 ${pct(g.close)}입니다.
+        ${s.close!=null && s.close<g.close
+        ? "목표 미달 상태입니다. 상담 응답 시간과 방문 예약 이탈 원인을 점검하세요."
+        : "상담 품질과 유효 문의 비중을 지속적으로 확인하세요."}`,
+        "문의→등록률 · 등록 CPA"
+    ));
 
-    if (currentPage === 2) {
-        const engagement =
-            sum(s.instagram, "likes") +
-            sum(s.instagram, "comments") +
-            sum(s.instagram, "saves") +
-            sum(s.instagram, "shares");
+    const best = c.filter(x=>x.reg>0&&x.spend>0)
+        .sort((a,b)=>a.cpa-b.cpa)[0];
 
-        const reach = sum(s.instagram, "reach");
-
-        const latest = [...s.instagram]
-            .sort((a, b) => a.date.localeCompare(b.date))
-            .at(-1);
-
-        html = cards([
-            ["팔로워", latest?.followers ?? "—"],
-            ["콘텐츠 도달 합계", reach.toLocaleString()],
-            ["총 참여 수", engagement.toLocaleString()],
-            ["도달 대비 참여율",
-                percent(ratio(engagement, reach, 100))]
-        ]);
-
-        html += panel("콘텐츠별 도달 성과",
-            bars(s.instagram.map(row => [
-                row.name, row.reach
-            ]))
-        );
-
-        html += panel("콘텐츠별 참여 성과",
-            bars(s.instagram.map(row => [
-                row.name,
-                row.likes + row.comments +
-                row.saves + row.shares
-            ]))
-        );
-
-        html += panel(
-            "인스타그램 데이터 관리",
-            entryForm("instagram") + recordTable("instagram")
-        );
-    }
-
-    // 4. 메타 광고 분석
-
-    if (currentPage === 3 || currentPage === 6) {
-        html = cards([
-            ["총 광고비", money(s.spend)],
-            ["CTR", percent(s.ctr)],
-            ["CPC", costFormat(s.cpc)],
-            ["CPM", costFormat(s.cpm)],
-            ["등록 CPA", costFormat(s.cpa)],
-            ["ROAS", percent(s.roas)],
-            ["상담 등록률", percent(s.cvr)]
-        ]);
-
-        html += panel("캠페인별 광고 성과", campaignTable(s));
-        html += panel("광고 전환 퍼널", funnel(s));
-
-        if (currentPage === 3) {
-            html += panel(
-                "메타 광고 데이터 관리",
-                entryForm("ads") + recordTable("ads")
-            );
-        }
-
-        if (currentPage === 6) {
-            html += panel(
-                "캠페인별 광고비",
-                bars(s.ads.map(ad => [ad.name, ad.spend]))
-            );
-
-            html += panel(
-                "캠페인별 등록 성과",
-                bars(s.ads.map(ad => [
-                    ad.name, ad.registrations
-                ]))
-            );
-
-            html += panel("광고 개선 전략", consulting(s));
-        }
-    }
-
-    // 5. AI 컨설팅 리포트
-
-    if (currentPage === 4) {
-        html = panel("1TYM GROWTH · 컨설팅 리포트", `
-            <p>
-                조회 기간:
-                ${escapeHTML(document.getElementById("period").value)}
-            </p>
-
-            <div class="notice">
-                현재는 데이터 기반 규칙형 자동 진단입니다.
-                생성형 AI API는 연결되지 않았습니다.
-            </div>
-
-            ${consulting(s)}
-
-            <button class="action" onclick="window.print()">
-                리포트 PDF 저장 / 인쇄
-            </button>
-        `);
-    }
-
-    // 6. 매출 및 회원 관리
-
-    if (currentPage === 5) {
-        html = cards([
-            ["월 매출", money(s.totalSales)],
-            ["유효 회원권", s.active + "건"],
-            ["신규 회원", s.newMembers + "명"],
-            ["만료 예정", s.expire + "건"]
-        ]);
-
-        html += panel(
-            "매출 관리",
-            entryForm("sales") + recordTable("sales")
-        );
-
-        html += panel(
-            "회원권 관리",
-            `<p><small>실제 개인정보 대신 회원 코드를 사용하세요.</small></p>` +
-            entryForm("members") + recordTable("members")
-        );
-
-        html += panel("회원 유입 경로", bars(
-            [...new Set(s.members.map(m => m.source))]
-            .map(source => [
-                source,
-                s.members.filter(
-                    m => m.source === source
-                ).length
-            ])
+    if(best) {
+        out.push(insight(
+            "02 · 광고 예산 효율화",
+            `${esc(best.name)} 캠페인의 관측 등록 CPA가
+            ${won(best.cpa)}로 가장 낮습니다.
+            등록 ${best.reg}건을 기준으로 한 결과이므로,
+            소규모 예산 재배분 실험을 통해 효율 유지 여부를 검증하세요.`,
+            "한계 CPA · 전체 등록 수"
         ));
     }
 
-    document.getElementById("content").innerHTML = html;
+    const worst = c.filter(x=>x.spend>0&&x.reg===0);
+
+    worst.forEach(x=>{
+        out.push(insight(
+            "03 · 전환 미발생 캠페인",
+            `${esc(x.name)}의 광고비 ${won(x.spend)}에서 등록이 집계되지 않았습니다.
+            전환 추적 누락과 상담 지연을 확인하세요.`,
+            "등록 추적 일치율"
+        ));
+    });
+
+    if(s.cpa!=null && s.cpa>g.cpa) {
+        out.push(insight(
+            "04 · 고객 획득 비용 개선",
+            `현재 등록 CPA는 ${won(s.cpa)}로 목표 ${won(g.cpa)}를 초과합니다.
+            광고 소재, 타깃, 랜딩페이지, 상담 단계별 개선 실험을 진행하세요.`,
+            "CTR · CPL · 등록 CPA"
+        ));
+    }
+
+    out.push(insight(
+        "05 · 광고 수익성",
+        `광고 귀속 매출 기준 ROAS는 ${pct(s.roas)}입니다.
+        매출총이익률 ${state().margin}%를 가정하면
+        광고비만 회수하는 손익분기 ROAS는
+        ${pct(div(100,state().margin,100))}입니다.
+        고정비는 별도로 고려해야 합니다.`,
+        "ROAS · 공헌이익"
+    ));
+
+    return out.join("");
 }
 
-function changePage(index) {
-    currentPage = index;
+const schemas = {
+    ads:[
+        ["date","집계일","date"],
+        ["name","캠페인명","text"],
+        ["segment","타깃",["신규 타깃","리타겟팅","기타"]],
+        ["spend","광고비","number"],
+        ["impressions","노출","number"],
+        ["clicks","클릭","number"],
+        ["leads","문의","number"],
+        ["registrations","등록","number"],
+        ["revenue","광고 귀속 매출","number"]
+    ],
+
+    instagram:[
+        ["date","게시일","date"],
+        ["name","콘텐츠명","text"],
+        ["type","유형",["릴스","캐러셀","이미지","기타"]],
+        ["reach","도달","number"],
+        ["likes","좋아요","number"],
+        ["comments","댓글","number"],
+        ["saves","저장","number"],
+        ["shares","공유","number"],
+        ["followers","팔로워","number"]
+    ],
+
+    sales:[
+        ["date","결제일","date"],
+        ["amount","매출","number"],
+        ["kind","상품",["회원권","PT","기타"]]
+    ],
+
+    members:[
+        ["id","익명 회원 코드","text"],
+        ["start","등록일","date"],
+        ["end","만료일","date"],
+        ["kind","유형",["신규","재등록"]],
+        ["source","유입 경로",
+            ["Meta","Instagram","네이버","소개","방문","기존 회원","기타"]]
+    ]
+};
+
+const types = {
+    ads:"메타 광고",
+    instagram:"인스타그램",
+    sales:"매출",
+    members:"회원권"
+};
+
+function entry(k) {
+    return `
+        <form onsubmit="add(event,'${k}')">
+            ${schemas[k].map(([n,t,v])=>`
+                <label>
+                    ${t}
+                    ${Array.isArray(v) ? `
+                        <select name="${n}">
+                            ${v.map(a=>`<option>${a}</option>`).join("")}
+                        </select>
+                    ` : `
+                        <input required name="${n}" type="${v}"
+                            ${v==="number"?'min="0" step="1"':""}
+                            ${v==="date"?`value="${today}"`:""}>
+                    `}
+                </label>
+            `).join("")}
+
+            <button class="btn primary">데이터 추가</button>
+        </form>
+
+        ${table(
+            [...schemas[k].map(x=>x[1]),"관리"],
+            rows(k).map(r=>[
+                ...schemas[k].map(([n,t,v])=>
+                    v==="number"?fmt(r[n]||0):esc(r[n]||"—")
+                ),
+                `<button class="btn danger"
+                    onclick="removeRow('${k}',${state()[k].indexOf(r)})">
+                    삭제
+                </button>`
+            ])
+        )}
+    `;
+}
+
+function add(e,k) {
+    e.preventDefault();
+
+    const r = Object.fromEntries(new FormData(e.target));
+
+    schemas[k].forEach(([n,t,v])=>{
+        if(v==="number") r[n] = Number(r[n]);
+    });
+
+    if(k==="members" && r.end<r.start) {
+        return alert("만료일이 등록일보다 빠릅니다.");
+    }
+
+    if(k==="ads" && (
+        r.clicks>r.impressions ||
+        r.leads>r.clicks ||
+        r.registrations>r.leads
+    )) {
+        return alert(
+            "동일 퍼널 기준으로 노출 ≥ 클릭 ≥ 문의 ≥ 등록이어야 합니다."
+        );
+    }
+
+    state()[k].push(r);
+    save();
     render();
 }
 
-function updateCost(event) {
-    event.preventDefault();
-    data.cost = Number(event.target.cost.value);
-    saveData();
-}
-
-function resetData() {
-    if (confirm("모든 데이터를 삭제하고 새로 시작할까요?")) {
-        data = {
-            demo: false,
-            cost: 0,
-            sales: [],
-            members: [],
-            instagram: [],
-            ads: []
-        };
-
-        saveData();
+function removeRow(k,i) {
+    if(confirm("해당 기록을 삭제하시겠습니까?")) {
+        state()[k].splice(i,1);
+        save();
+        render();
     }
 }
 
-function backupData() {
-    const blob = new Blob(
-        [JSON.stringify(data, null, 2)],
-        { type: "application/json" }
-    );
-
-    const url = URL.createObjectURL(blob);
+function download(name,text,type) {
+    const url = URL.createObjectURL(new Blob([text],{type}));
     const a = document.createElement("a");
 
     a.href = url;
-    a.download = "1tym-growth-backup.json";
+    a.download = name;
     a.click();
 
-    URL.revokeObjectURL(url);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
+function backup() {
+    download(
+        "1tym-growth-"+store.mode+"-backup.json",
+        JSON.stringify(state(),null,2),
+        "application/json"
+    );
+}
+
+function exportCSV(k) {
+    const keys = schemas[k].map(x=>x[0]);
+
+    const quote = v => '"'+String(v??"")
+        .replace(/^[=+\-@\t\r]/,"'$&")
+        .replace(/"/g,'""')+'"';
+
+    const csv = [
+        keys.join(","),
+        ...rows(k).map(r=>keys.map(n=>quote(r[n])).join(","))
+    ].join("\n");
+
+    download(k+"-"+period()+".csv","\ufeff"+csv,"text/csv;charset=utf-8");
+}
+
+function monthMembers() {
+    const d = new Date(period()+"-01T12:00:00");
+
+    const last = new Date(d.getFullYear(),d.getMonth()+1,0)
+        .toLocaleDateString("sv-SE");
+
+    const asOf = last<today?last:today;
+
+    const valid = state().members.filter(
+        r=>r.start<=asOf&&r.end>=asOf
+    );
+
+    const next = new Date(asOf+"T12:00:00");
+    next.setDate(next.getDate()+7);
+
+    const end = next.toLocaleDateString("sv-SE");
+
+    return {
+        asOf,
+        active:new Set(valid.map(r=>r.id)).size,
+        expire:new Set(valid.filter(r=>r.end<=end).map(r=>r.id)).size
+    };
+}
+
+// 광고 예산 최적화
+
+function simC() {
+    return campaigns(stats()).filter(x=>x.spend>0&&x.reg>0);
+}
+
+function simPage() {
+    const c = simC();
+
+    if(!c.length) {
+        return panel(
+            "예산 배분 시뮬레이션",
+            "<p>광고비와 등록이 모두 양수인 캠페인 데이터가 필요합니다.</p>"
+        );
+    }
+
+    const total = sum(c,"spend");
+
+    c.forEach(x=>{
+        if(simWeights[x.name]===undefined) {
+            simWeights[x.name] = Math.max(
+                1,Math.round(x.spend/total*100)
+            );
+        }
+    });
+
+    return panel("다음 달 광고 예산 계획",`
+        <div class="formgrid">
+            <label>
+                전체 광고 예산 (원)
+                <input type="number" min="0" step="10000"
+                    value="${simBudget}"
+                    oninput="simBudget=Math.max(0,Number(this.value)||0);calcSim()">
+            </label>
+
+            <label>
+                CPA 상승 가정 (%)
+                <input type="number" min="0" max="300"
+                    value="${simDecay}"
+                    oninput="simDecay=Math.max(0,Math.min(300,Number(this.value)||0));calcSim()">
+            </label>
+        </div>
+
+        <p class="muted">
+            캠페인별 가중치를 설정하면 전체 합계 100%로 정규화됩니다.
+        </p>
+
+        ${c.map((x,i)=>`
+            <div class="scenario">
+                <span>${esc(x.name)}</span>
+                <input type="range" min="0" max="100"
+                    value="${simWeights[x.name]}"
+                    data-i="${i}"
+                    oninput="weightChange(this)">
+                <b id="weight${i}">${simWeights[x.name]}</b>
+            </div>
+        `).join("")}
+
+        <div class="toolbar">
+            <button class="btn" onclick="resetWeights()">
+                기존 예산 비중
+            </button>
+            <button class="btn primary" onclick="shiftWeights()">
+                저CPA 캠페인 비중 확대
+            </button>
+        </div>
+
+        <div id="simResult"></div>
+
+        <div class="callout">
+            관측 CPA 및 등록당 귀속 매출이 유지된다는 가정에 따른
+            시뮬레이션입니다. 계절성, 타깃 포화, 중복 유입 등의
+            영향을 직접 추정하지 않습니다.
+            전환 0건 캠페인은 비교에서 제외됩니다.
+        </div>
+    `);
+}
+
+function weightChange(el) {
+    const c = simC();
+    const i = Number(el.dataset.i);
+
+    simWeights[c[i].name] = Number(el.value);
+    $("weight"+i).textContent = el.value;
+
+    calcSim();
+}
+
+function resetWeights() {
+    const c = simC();
+    const total = sum(c,"spend");
+
+    c.forEach(x=>{
+        simWeights[x.name] = Math.round(x.spend/total*100);
+    });
+
+    render();
+}
+
+function shiftWeights() {
+    const c = simC();
+    const total = sum(c,"spend");
+    const best = [...c].sort((a,b)=>a.cpa-b.cpa)[0];
+
+    const w = best.spend/total;
+    const shift = Math.min(.1,1-w);
+
+    c.forEach(x=>{
+        simWeights[x.name] = Math.round(100*(
+            x===best
+            ? w+shift
+            : 1-w>0
+                ? x.spend/total*(1-w-shift)/(1-w)
+                : 0
+        ));
+    });
+
+    render();
+}
+
+function calcSim() {
+    const c = simC();
+
+    const t = c.reduce(
+        (a,x)=>a+(simWeights[x.name]||0),0
+    );
+
+    const base = sum(c,"spend");
+    const decay = Math.max(0,Math.min(300,simDecay))/100;
+
+    if(!t) {
+        $("simResult").innerHTML =
+            '<p class="bad">가중치 합계는 0보다 커야 합니다.</p>';
+        return;
+    }
+
+    function result(plan) {
+        return c.map(x=>{
+            const share = plan
+                ? simWeights[x.name]/t
+                : x.spend/base;
+
+            const b = simBudget*share;
+            const n = b/(x.cpa*(1+decay));
+
+            return {
+                name:x.name,
+                share,b,n,
+                rev:n*x.rev/x.reg
+            };
+        });
+    }
+
+    const a = result(false);
+    const b = result(true);
+
+    const n = sum(b,"n");
+    const old = sum(a,"n");
+    const rev = sum(b,"rev");
+
+    $("simResult").innerHTML =
+        grid([
+            metric("기존 비중 예상 등록",old.toFixed(1)+"건"),
+            metric("변경 비중 예상 등록",n.toFixed(1)+"건",
+                "기존 대비 "+(n-old).toFixed(1)+"건"),
+            metric("예상 등록 CPA",won(div(simBudget,n))),
+            metric("예상 ROAS",pct(div(rev,simBudget,100)))
+        ])+
+        table(
+            ["캠페인","배분 비중","계획 예산","기대 등록","기대 귀속 매출"],
+            b.map(x=>[
+                esc(x.name),pct(x.share*100),
+                won(x.b),x.n.toFixed(1),won(x.rev)
+            ])
+        );
+}
+
+// 광고 소재 A/B 테스트
+
+function abPage() {
+    return panel("광고 소재 A/B 테스트",`
+        <div class="callout">
+            <b>실험 가설</b><br>
+            시설 소개 이미지보다 운동 루틴형 콘텐츠의 CTR이 높을 것이다.<br>
+            동일 타깃, 기간, 예산, 게재 위치에서 소재만 변경하고
+            평가 지표와 실험 종료 조건을 사전에 설정합니다.
+        </div>
+
+        <form onsubmit="runAB(event)">
+            <label>
+                검증 지표
+                <select name="metric">
+                    ${["CTR","클릭→문의율","문의→등록률"].map(x=>`
+                        <option ${ab.metric===x?"selected":""}>${x}</option>
+                    `).join("")}
+                </select>
+            </label>
+
+            ${[
+                ["an","소재 A 분모"],
+                ["ac","소재 A 전환 수"],
+                ["bn","소재 B 분모"],
+                ["bc","소재 B 전환 수"]
+            ].map(([k,t])=>`
+                <label>
+                    ${t}
+                    <input required name="${k}" type="number"
+                        min="0" step="1" value="${ab[k]}">
+                </label>
+            `).join("")}
+
+            <button class="btn primary">통계 검정 실행</button>
+        </form>
+
+        <p class="muted">
+            CTR은 노출과 클릭, 문의율은 클릭과 문의,
+            등록률은 문의와 등록을 각각 입력합니다.
+        </p>
+
+        <div id="abResult"></div>
+
+        <div class="callout">
+            양측 두 비율 z 검정 · 유의수준 5%<br>
+            독립 시행 및 무작위 배정을 가정합니다.
+            각 집단의 성공·실패 기대빈도가 5 이상이어야 합니다.
+            반복 노출이나 중간 결과 반복 확인은 검정의 타당성을
+            제한할 수 있습니다. 유의하지 않다는 것이 효과가
+            없다는 증거는 아닙니다.
+        </div>
+    `);
+}
+
+function runAB(e) {
+    e.preventDefault();
+
+    const x = Object.fromEntries(new FormData(e.target));
+
+    ab = {
+        metric:x.metric,
+        an:Number(x.an),
+        ac:Number(x.ac),
+        bn:Number(x.bn),
+        bc:Number(x.bc)
+    };
+
+    calcAB();
+}
+
+function normalCDF(z) {
+    const x = Math.abs(z);
+    const t = 1/(1+.2316419*x);
+
+    const v = 1-Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(
+        .31938153+t*(-.356563782+t*(
+            1.781477937+t*(-1.821255978+t*1.330274429)
+        ))
+    );
+
+    return z>=0?v:1-v;
+}
+
+function calcAB() {
+    const {an,ac,bn,bc} = ab;
+
+    if(an<=0||bn<=0||ac<0||bc<0||ac>an||bc>bn) {
+        $("abResult").innerHTML =
+            '<p class="bad">분모와 전환 수를 확인해주세요.</p>';
+        return;
+    }
+
+    const a = ac/an;
+    const b = bc/bn;
+    const p = (ac+bc)/(an+bn);
+    const se = Math.sqrt(p*(1-p)*(1/an+1/bn));
+
+    const valid = se>0 &&
+        Math.min(an*p,an*(1-p),bn*p,bn*(1-p))>=5;
+
+    const z = valid?(b-a)/se:0;
+
+    const pv = valid
+        ? Math.min(1,2*(1-normalCDF(Math.abs(z))))
+        : null;
+
+    const ci = 1.96*Math.sqrt(
+        a*(1-a)/an+b*(1-b)/bn
+    );
+
+    $("abResult").innerHTML =
+        grid([
+            metric("소재 A 전환율",pct(a*100)),
+            metric("소재 B 전환율",pct(b*100)),
+            metric("절대 차이",((b-a)*100).toFixed(2)+"%p",
+                a?"상대 변화 "+pct((b-a)/a*100):"계산 불가"),
+            metric("p-value",pv==null?"—":pv.toFixed(4))
+        ])+
+        bars([
+            ["소재 A",a*100],
+            ["소재 B",b*100]
+        ],pct)+
+        insight(
+            "실험 결과 해석",
+            !valid
+            ? "기대빈도 조건을 충족하지 않아 이 근사 검정을 적용하기 어렵습니다."
+            : `${pv<.05
+                ?"5% 유의수준에서 두 소재의 전환율 차이가 통계적으로 유의합니다."
+                :"5% 유의수준에서 차이를 입증할 충분한 근거가 없습니다."}
+                B-A 차이의 근사 95% 신뢰구간은
+                ${((b-a-ci)*100).toFixed(2)} ~
+                ${((b-a+ci)*100).toFixed(2)}%p입니다.
+                등록 CPA와 실제 매출 성과를 추가 확인하세요.`,
+            "소재별 전환율 · 등록 CPA"
+        );
+}
+
+// KPI 및 사업장 설정
+
+function settings() {
+    const d = state();
+    const g = d.goals;
+
+    return panel("KPI 목표 및 비용 설정",`
+        <form onsubmit="saveGoals(event)">
+            ${[
+                ["cpa","목표 등록 CPA (원)",g.cpa],
+                ["roas","목표 ROAS (%)",g.roas],
+                ["close","목표 문의 등록률 (%)",g.close],
+                ["revenue","월 매출 목표 (원)",g.revenue],
+                ["cost","월 고정 운영비 (원)",d.cost],
+                ["margin","매출총이익률 가정 (%)",d.margin]
+            ].map(([k,t,v])=>`
+                <label>
+                    ${t}
+                    <input required name="${k}" type="number"
+                        min="${k==="margin"?1:0}"
+                        ${["close","margin"].includes(k)?'max="100"':""}
+                        value="${v}">
+                </label>
+            `).join("")}
+
+            <button class="btn primary">목표 저장</button>
+        </form>
+
+        <p class="muted">
+            목표 및 비용 가정은 모든 조회 월에 공통으로 적용됩니다.
+        </p>
+    `);
+}
+
+function saveGoals(e) {
+    e.preventDefault();
+
+    const r = Object.fromEntries(new FormData(e.target));
+
+    for(const k of ["cpa","roas","close","revenue"]) {
+        state().goals[k] = Number(r[k]);
+    }
+
+    state().cost = Number(r.cost);
+    state().margin = Number(r.margin);
+
+    save();
+    render();
+}
+
+// 화면 렌더링
+
+function render() {
+    const s = stats();
+    const g = state().goals;
+    const d = state();
+    const m = monthMembers();
+    const c = campaigns(s);
+
+    $("nav").innerHTML = pages.map(([ico,t],i)=>`
+        ${i===0?'<div class="nav-label">OVERVIEW</div>':""}
+        ${i===1?'<div class="nav-label">MARKETING</div>':""}
+        ${i===6?'<div class="nav-label">BUSINESS</div>':""}
+
+        <button class="${page===i?"active":""}" onclick="go(${i})">
+            <span class="ico">${ico}</span>${t}
+        </button>
+    `).join("");
+
+    $("title").textContent = pages[page][1];
+    $("subtitle").textContent = pages[page][2]+" · "+period();
+
+    $("modeBtn").textContent =
+        store.mode==="sample"
+        ?"실데이터 입력 모드"
+        :"가상 데이터 모드";
+
+    $("notice").className =
+        "mode "+(store.mode==="sample"?"":"local");
+
+    $("notice").textContent =
+        store.mode==="sample"
+        ?"PORTFOLIO DEMO · 가상 데이터 기반 분석이며 실제 원타임짐의 운영 및 광고 실적이 아닙니다."
+        :"LOCAL WORKSPACE · 현재 브라우저에만 저장됩니다. 개인정보 및 민감한 사업장 정보는 입력하지 마세요.";
+
+    let html = "";
+
+    // 01. 종합 대시보드
+
+    if(page===0) {
+        html = `
+            <section class="panel hero">
+                <div>
+                    <div class="eyebrow">GROWTH PERFORMANCE / ${period()}</div>
+                    <h2>광고에서 등록까지, 성과를 연결합니다.</h2>
+                    <div class="muted">
+                        고객 획득 효율과 매출을 추적하는
+                        데이터 기반 마케팅 워크스페이스
+                    </div>
+                </div>
+
+                <button class="btn" onclick="go(8)">
+                    개선 리포트 보기
+                </button>
+            </section>
+        `;
+
+        html += grid([
+            metric("총매출",won(s.total),
+                "목표 대비 "+pct(div(s.total,g.revenue,100))),
+            metric("광고 등록",fmt(s.reg)+"건","광고 귀속 기준"),
+            metric("광고비",won(s.spend),"선택 월"),
+            metric("등록 CPA",won(s.cpa),...goal(s.cpa,g.cpa,true)),
+            metric("광고 ROAS",pct(s.roas),...goal(s.roas,g.roas)),
+            metric("문의→등록률",pct(s.close),...goal(s.close,g.close))
+        ]);
+
+        html += `
+            <div class="cols">
+                ${panel("최근 6개월 성과 추이",trend(),"월별 매출 및 광고비")}
+                ${panel("고객 전환 퍼널",funnel())}
+            </div>
+        `;
+
+        html += panel("캠페인 성과 요약",comparison(s));
+        html += panel("핵심 개선 인사이트",diagnosis(s));
+    }
+
+    // 02. 메타 광고 분석
+
+    if(page===1) {
+        html = grid([
+            metric("총 광고비",won(s.spend)),
+            metric("CTR",pct(s.ctr),"클릭률"),
+            metric("CPC",won(s.cpc),"클릭당 비용"),
+            metric("CPM",won(s.cpm),"1,000회 노출당 비용"),
+            metric("CPL",won(s.cpl),"문의당 비용"),
+            metric("등록 CPA",won(s.cpa),"회원 획득 비용"),
+            metric("ROAS",pct(s.roas),"광고비 대비 귀속 매출")
+        ]);
+
+        html += panel(
+            "캠페인별 광고 성과",
+            comparison(s),
+            "동일 캠페인명으로 집계하여 합계 기반 지표를 계산합니다."
+        );
+
+        html += `
+            <div class="cols">
+                ${panel(
+                    "캠페인별 등록 CPA",
+                    bars(c.filter(x=>x.cpa!=null).map(x=>[x.name,x.cpa]),won),
+                    "등록 0건 캠페인은 CPA 계산에서 제외됩니다."
+                )}
+
+                ${panel(
+                    "캠페인별 ROAS",
+                    bars(c.filter(x=>x.roas!=null).map(x=>[x.name,x.roas]),pct)
+                )}
+            </div>
+        `;
+
+        html += panel(
+            "타깃 유형별 광고 효율",
+            table(
+                ["타깃","광고비","등록","등록 CPA","ROAS"],
+                group(s.ads,"segment").map(([n,a])=>[
+                    esc(n),
+                    won(sum(a,"spend")),
+                    fmt(sum(a,"registrations")),
+                    won(div(sum(a,"spend"),sum(a,"registrations"))),
+                    pct(div(sum(a,"revenue"),sum(a,"spend"),100))
+                ])
+            )
+        );
+
+        html += panel("메타 광고 데이터 입력",entry("ads"));
+    }
+
+    // 03. 고객 전환 퍼널
+
+    if(page===2) {
+        html = grid([
+            metric("노출→클릭",pct(s.ctr)),
+            metric("클릭→문의",pct(s.leadRate)),
+            metric("문의→등록",pct(s.close)),
+            metric("클릭→등록",pct(div(s.reg,s.clicks,100)))
+        ]);
+
+        html += panel("Customer Acquisition Funnel",funnel(s));
+
+        html += panel(
+            "단계별 개선 가설",
+            insight(
+                "01 · 광고 소재 개선",
+                "소재의 첫 장면, 헤드라인, 타깃 적합성을 비교하고 클릭률을 개선합니다.",
+                "CTR · CPC"
+            )+
+            insight(
+                "02 · 랜딩페이지 개선",
+                "가격 안내, 상담 CTA, 모바일 페이지 접근성을 테스트합니다.",
+                "클릭→문의율 · CPL"
+            )+
+            insight(
+                "03 · 상담 및 등록 전환",
+                "상담 응답 시간, 방문 예약, 미등록 사유를 기록하고 응대 방식을 비교합니다.",
+                "문의→등록률 · 등록 CPA"
+            )
+        );
+
+        html += panel(
+            "분석 기준",
+            `<p class="muted">
+                동일 기간과 귀속 기준의 집계 데이터를 연결한 퍼널입니다.
+                개인별 실제 고객 여정을 추적한 결과는 아닙니다.
+            </p>`
+        );
+    }
+
+    // 04. 광고 예산 배분
+
+    if(page===3) {
+        html = simPage();
+    }
+
+    // 05. A/B 테스트
+
+    if(page===4) {
+        html = abPage();
+    }
+
+    // 06. 인스타그램 성과 분석
+
+    if(page===5) {
+        const a = s.instagram;
+
+        const eng = r =>
+            r.likes+r.comments+r.saves+r.shares;
+
+        const reach = sum(a,"reach");
+        const total = a.reduce((t,r)=>t+eng(r),0);
+
+        const latest = [...a]
+            .sort((x,y)=>x.date.localeCompare(y.date)).at(-1);
+
+        html = grid([
+            metric("팔로워",latest?fmt(latest.followers):"—","선택 월 마지막 기록"),
+            metric("콘텐츠 도달 합계",fmt(reach),"중복 계정 포함 가능"),
+            metric("총 참여 수",fmt(total)),
+            metric("도달 대비 참여율",pct(div(total,reach,100)))
+        ]);
+
+        html += `
+            <div class="cols">
+                ${panel(
+                    "콘텐츠별 도달 성과",
+                    bars(a.map(r=>[r.name,r.reach]))
+                )}
+                ${panel(
+                    "콘텐츠별 저장률",
+                    bars(a.filter(r=>r.reach>0).map(r=>[
+                        r.name,r.saves/r.reach*100
+                    ]),pct)
+                )}
+            </div>
+        `;
+
+        html += panel(
+            "콘텐츠별 상세 성과",
+            table(
+                ["콘텐츠","유형","도달","참여","참여율","저장률","공유율"],
+                a.map(r=>[
+                    esc(r.name),
+                    esc(r.type||"미분류"),
+                    fmt(r.reach),
+                    fmt(eng(r)),
+                    pct(div(eng(r),r.reach,100)),
+                    pct(div(r.saves,r.reach,100)),
+                    pct(div(r.shares,r.reach,100))
+                ])
+            )
+        );
+
+        html += panel(
+            "콘텐츠 유형별 효율",
+            table(
+                ["유형","게시물 수","평균 도달","참여율"],
+                group(a,"type").map(([n,x])=>[
+                    esc(n),
+                    fmt(x.length),
+                    fmt(sum(x,"reach")/x.length),
+                    pct(div(x.reduce((t,r)=>t+eng(r),0),sum(x,"reach"),100))
+                ])
+            )
+        );
+
+        html += panel(
+            "콘텐츠 개선 전략",
+            insight(
+                "저장 및 공유 중심 콘텐츠",
+                "저장률이 높은 콘텐츠의 주제를 반복 검증하고 프로필 방문, 상담 링크 클릭, 문의 데이터를 함께 수집합니다.",
+                "저장률 · 공유율 · 상담 링크 클릭"
+            )
+        );
+
+        html += panel("인스타그램 데이터 입력",entry("instagram"));
+    }
+
+    // 07. 매출 및 회원 관리
+
+    if(page===6) {
+        html = grid([
+            metric("월 매출",won(s.total)),
+            metric("신규 등록",fmt(s.newMembers)+"건"),
+            metric("재등록",fmt(s.renewals)+"건"),
+            metric("유효 회원",fmt(m.active)+"명",m.asOf+" 기준"),
+            metric("7일 이내 만료",fmt(m.expire)+"명")
+        ]);
+
+        html += `
+            <div class="cols">
+                ${panel(
+                    "상품별 매출",
+                    bars(group(s.sales,"kind").map(([n,a])=>[
+                        n,sum(a,"amount")
+                    ]),won)
+                )}
+
+                ${panel(
+                    "회원 유입 경로",
+                    bars(group(s.members,"source").map(([n,a])=>[
+                        n,a.length
+                    ]))
+                )}
+            </div>
+        `;
+
+        html += panel("매출 관리",entry("sales"));
+
+        html += panel(
+            "회원권 관리",
+            entry("members"),
+            "실제 개인정보 대신 익명 회원 코드를 사용하세요."
+        );
+    }
+
+    // 08. 사업장 진단
+
+    if(page===7) {
+        const gross = s.total*d.margin/100;
+        const contribution = gross-s.spend-d.cost;
+
+        html = grid([
+            metric("추정 매출총이익",won(gross),
+                "이익률 "+d.margin+"% 가정"),
+            metric("추정 잔여 이익",won(contribution),
+                "매출총이익 - 광고비 - 고정비"),
+            metric("광고비 회수 ROAS",pct(div(100,d.margin,100)),
+                "광고비만 회수하는 기준"),
+            metric("광고 귀속 매출 비중",pct(div(s.rev,s.total,100)),
+                "매출 및 귀속 기준 일치 필요")
+        ]);
+
+        html += settings();
+
+        html += panel(
+            "사업장 개선 전략",
+            diagnosis(s)+
+            insight(
+                "기존 고객 유지 전략",
+                `7일 내 만료 예정 회원은 ${m.expire}명입니다.
+                만료 전 안내와 재등록 여부를 추적하여 고객 유지 전략을 수립하세요.`,
+                "만료 회원 코호트 재등록률"
+            )
+        );
+    }
+
+    // 09. 컨설팅 리포트
+
+    if(page===8) {
+        html = panel(
+            "PERFORMANCE CONSULTING · "+period(),
+            `
+            <p class="muted">
+                규칙 기반 자동 컨설팅 · 생성형 AI 미연동
+            </p>
+
+            ${grid([
+                metric("등록 CPA",won(s.cpa)),
+                metric("ROAS",pct(s.roas)),
+                metric("문의→등록률",pct(s.close))
+            ])}
+
+            ${diagnosis(s)}
+
+            <h2 style="margin-top:28px">마케팅 실행 계획</h2>
+
+            ${table(
+                ["우선순위","실행 전략","검증 지표"],
+                [
+                    ["01","전환 추적 및 상담 기록 점검","등록 대사 · 유효 문의율"],
+                    ["02","광고 소재 A/B 테스트","CTR · 등록 CPA"],
+                    ["03","저CPA 캠페인 예산 이동 실험","한계 CPA · 전체 등록 수"],
+                    ["04","인스타그램 콘텐츠 개선","저장률 · 링크 클릭"],
+                    ["05","만료 회원 재등록 관리","코호트 재등록률"]
+                ]
+            )}
+
+            <p class="muted">
+                관측 성과의 차이가 인과효과를 의미하지는 않습니다.
+                실제 실험 및 추가 데이터로 검증해야 합니다.
+            </p>
+
+            <button class="btn primary" onclick="window.print()">
+                컨설팅 리포트 PDF 저장 / 인쇄
+            </button>
+            `
+        );
+    }
+
+    // 10. 데이터 관리
+
+    if(page===9) {
+        html = settings();
+
+        html += panel("데이터 내보내기",`
+            <div class="toolbar">
+                ${Object.keys(schemas).map(k=>`
+                    <button class="btn" onclick="exportCSV('${k}')">
+                        ${types[k]} CSV
+                    </button>
+                `).join("")}
+
+                <button class="btn" onclick="backup()">
+                    JSON 백업
+                </button>
+            </div>
+
+            <p class="muted">
+                CSV는 선택 월, JSON은 현재 모드의 전체 데이터를
+                내보냅니다. 백업 파일 복원 기능은 아직 없습니다.
+            </p>
+        `);
+
+        html += panel(
+            "데이터 초기화",
+            `<button class="btn danger" onclick="clearMode()">
+                현재 데이터 모드 초기화
+            </button>
+
+            <p class="muted">
+                가상 데이터 모드는 초기 예시로,
+                직접 입력 모드는 빈 데이터로 초기화합니다.
+                다른 데이터 모드에는 영향을 주지 않습니다.
+            </p>`
+        );
+
+        html += panel(
+            "마케팅 KPI 정의",
+            table(
+                ["지표","의미","계산식"],
+                [
+                    ["CTR","광고 클릭률","클릭 ÷ 노출 × 100"],
+                    ["CPC","클릭당 비용","광고비 ÷ 클릭"],
+                    ["CPM","1,000회 노출당 비용","광고비 ÷ 노출 × 1,000"],
+                    ["CPL","문의당 비용","광고비 ÷ 문의"],
+                    ["CPA","회원 등록당 비용","광고비 ÷ 등록"],
+                    ["ROAS","광고비 대비 매출","광고 귀속 매출 ÷ 광고비 × 100"],
+                    ["문의 등록률","상담 전환 효율","등록 ÷ 문의 × 100"],
+                    ["참여율","도달 대비 참여","(좋아요+댓글+저장+공유) ÷ 도달 × 100"]
+                ]
+            )
+        );
+    }
+
+    $("content").innerHTML = html;
+
+    if(page===3 && $("simResult")) calcSim();
+    if(page===4) calcAB();
+}
+
+function go(i) {
+    page = i;
+    render();
+    window.scrollTo(0,0);
+}
+
+function clearMode() {
+    if(confirm("현재 모드의 데이터를 초기화하시겠습니까?")) {
+        store[store.mode] =
+            store.mode==="sample"?demo():empty();
+
+        simWeights = Object.create(null);
+        save();
+        render();
+    }
+}
+
+$("period").value = month;
+
+$("period").addEventListener("change",()=>{
+    simWeights = Object.create(null);
+    render();
+});
+
+$("modeBtn").onclick = ()=>{
+    store.mode = store.mode==="sample"?"real":"sample";
+    simWeights = Object.create(null);
+    save();
+    render();
+};
 
 render();
 
